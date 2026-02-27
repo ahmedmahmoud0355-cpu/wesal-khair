@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة وصال الخير | دعم الفقراء والمحتاجين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;900&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --green: #1b4332; --gold: #c2974d; --red: #e60000; }
+        
+        body { margin: 0; font-family: 'Cairo', sans-serif; background: #0b1a14; color: #333; overflow-x: hidden; }
+
+        /* --- منتاج الدخول --- */
+        #intro {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--green); z-index: 1000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .intro-logo { font-family: 'Aref Ruqaa', serif; font-size: 55px; color: var(--gold); animation: fadeInOut 2.5s infinite; }
+
+        /* --- خلفية الفيديو --- */
+        #bg-video { position: fixed; right: 0; bottom: 0; min-width: 100%; min-height: 100%; z-index: -100; filter: brightness(30%); }
+
+        .main-wrapper { padding: 15px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; position: relative; z-index: 1; }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(5px);
+            width: 100%; max-width: 500px; border-radius: 30px; overflow: hidden; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6); margin-top: 20px;
+        }
+
+        .header-bg { background: var(--green); padding: 30px 20px; color: white; text-align: center; cursor: pointer; }
+
+        /* --- قسم الصور المزدوج بتأثير الهز (Wobble) --- */
+        .images-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
+        .img-box { 
+            position: relative; border-radius: 15px; overflow: hidden; height: 160px; 
+            border: 3px solid var(--gold); transition: 0.3s; cursor: pointer;
+        }
+        
+        /* تأثير الهز عند مرور الماوس */
+        .img-box:hover {
+            animation: wobble 0.5s ease-in-out;
+            box-shadow: 0 10px 20px rgba(194, 151, 77, 0.6);
+        }
+
+        @keyframes wobble {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(3deg); }
+            50% { transform: rotate(-3deg); }
+            75% { transform: rotate(2deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .img-label { position: absolute; bottom: 0; background: rgba(27, 67, 50, 0.85); width: 100%; color: white; font-size: 12px; padding: 6px 0; text-align: center; font-weight: bold; }
+
+        .sad-story { padding: 20px; background: #fff5f5; border-right: 6px solid var(--red); margin: 0 20px 20px; font-size: 16px; line-height: 1.8; border-radius: 0 10px 10px 0; }
+        .ruqaa-quote { font-family: 'Aref Ruqaa', serif; color: var(--gold); font-size: 22px; margin: 15px 0; font-weight: bold; }
+
+        .voda-box { background: #fdf2f2; border: 2px solid var(--red); margin: 0 20px 25px; padding: 25px; border-radius: 25px; text-align: center; }
+        .number-text { font-size: 28px; font-weight: 900; color: #333; display: block; margin: 12px 0; letter-spacing: 1px; }
+
+        .btn-action { width: 100%; padding: 15px; border: none; border-radius: 12px; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 10px; transition: 0.3s; position: relative; overflow: hidden; }
+        .btn-copy { background: var(--red); color: white; }
+        .btn-wa { background: #25d366; color: white; text-decoration: none; display: block; }
+
+        .ripple { position: absolute; background: rgba(255, 255, 255, 0.4); border-radius: 50%; transform: scale(0); animation: ripple-animation 0.6s linear; pointer-events: none; }
+        @keyframes ripple-animation { to { transform: scale(4); opacity: 0; } }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div id="intro">
+    <div class="intro-logo">وصال الخير</div>
+    <div style="width: 40px; height: 40px; border: 4px solid #fff; border-top: 4px solid var(--gold); border-radius: 50%; animation: spin 1s linear infinite; margin-top: 20px;"></div>
+</div>
+
+<video autoplay loop muted playsinline id="bg-video">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-charity-food-distribution-to-poor-people-41443-large.mp4" type="video/mp4">
+</video>
+
+<div class="main-wrapper">
+    <div class="card">
+        <div class="header-bg" ondblclick="adminControl()">
+            <h1 id="mainTitle" style="margin: 0; font-size: 32px; font-weight: 900;">وصال الخير</h1>
+            <p id="subTitle" style="margin: 8px 0 0; font-size: 14px; color: var(--gold); font-weight: bold;">معاً لإطعام الأسر المتعففة والمحتاجين</p>
+        </div>
+
+        <div class="images-grid">
+            <div class="img-box ripple-trigger">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=400" alt="حالة محتاجة">
+                <div class="img-label">إطعام صائم</div>
+            </div>
+            <div class="img-box ripple-trigger">
+                <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=400" alt="شنط رمضان">
+                <div class="img-label">شنط رمضان الخيرية</div>
+            </div>
+        </div>
+
+        <div id="editableStory" class="sad-story">
+            <strong>رسالة من القلب..</strong><br>
+            "خلف الأبواب المغلقة، يسكن العوز قلوباً لا تشكو إلا لخالقها. هل فكرت في طفلٍ ينام ليلته وهو يمني نفسه بلقمةٍ تشبعه؟ أو في أمٍّ تنظر لأطفالها بدموعٍ صامتة لأنها لا تملك ما تفطرهم به؟ حاجتهم ليست مجرد طعام، بل هي طمأنينة بأن هناك قلوباً رحيمة لم تنسهم."
+        </div>
+
+        <center><div class="ruqaa-quote">"داووا مرضاكم بالصدقة"</div></center>
+
+        <div class="progress-container">
+            <p id="progressText" style="font-size: 13px; font-weight: 900; margin-bottom: 8px; color: var(--green);">اكتمل 400 من هدف 1000</p>
+            <div class="bar-outline">
+                <div id="progressBar" class="bar-fill ripple-trigger" style="width: 40%;">40%</div>
+            </div>
+        </div>
+
+        <div class="voda-box">
+            <p>دعم فودافون كاش 🔴</p>
+            <span class="number-text" id="targetNum">01069437302</span>
+            <button class="btn-action btn-copy ripple-trigger" onclick="copyNum()">نسخ الرقم للتبرع</button>
+            <a id="waLink" href="https://wa.me/201069437302" class="btn-action btn-wa ripple-trigger">إرسال صورة التحويل (واتساب)</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // إخفاء المنتاج
+    window.onload = function() {
+        setTimeout(() => { document.getElementById('intro').style.transform = 'translateY(-100%)'; }, 2000);
+        // استرجاع البيانات المحفوظة
+        if(localStorage.getItem('story')) document.getElementById('editableStory').innerHTML = localStorage.getItem('story');
+        if(localStorage.getItem('progress')) {
+            let p = localStorage.getItem('progress');
+            document.getElementById('progressBar').style.width = p + '%';
+            document.getElementById('progressBar').innerText = p + '%';
+            document.getElementById('progressText').innerText = `اكتمل جمع ${p}% من الهدف`;
+        }
+    };
+
+    // --- لوحة التحكم السرية ---
+    function adminControl() {
+        let password = prompt("أدخل كلمة المرور للتعديل:");
+        if (password === "123") {
+            let choice = prompt("ماذا تريد أن تعدل؟ (1: القصة، 2: النسبة المئوية، 3: الرقم)");
+            if(choice === "1") {
+                let newStory = prompt("اكتب القصة الجديدة:");
+                document.getElementById('editableStory').innerHTML = newStory;
+                localStorage.setItem('story', newStory);
+            } else if(choice === "2") {
+                let newPercent = prompt("أدخل النسبة الجديدة (أرقام فقط):");
+                document.getElementById('progressBar').style.width = newPercent + '%';
+                document.getElementById('progressBar').innerText = newPercent + '%';
+                localStorage.setItem('progress', newPercent);
+            } else if(choice === "3") {
+                let newNum = prompt("أدخل الرقم الجديد:");
+                document.getElementById('targetNum').innerText = newNum;
+                document.getElementById('waLink').href = "https://wa.me/2" + newNum;
+            }
+        } else {
+            alert("كلمة مرور خاطئة!");
+        }
+    }
+
+    function copyNum() {
+        navigator.clipboard.writeText(document.getElementById('targetNum').innerText);
+        alert("تم نسخ الرقم بنجاح");
+    }
+
+    // تأثير الموجة
+    document.querySelectorAll('.ripple-trigger').forEach(button => {
+        button.addEventListener('click', function (e) {
+            let x = e.clientX - e.target.offsetLeft;
+            let y = e.clientY - e.target.offsetTop;
+            let ripples = document.createElement('span');
+            ripples.style.left = x + 'px'; ripples.style.top = y + 'px';
+            ripples.classList.add('ripple');
+            this.appendChild(ripples);
+            setTimeout(() => { ripples.remove(); }, 1000);
+        });
+    });
+</script>
+
+</body>
+</html>
